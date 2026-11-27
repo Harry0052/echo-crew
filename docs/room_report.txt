@@ -1,0 +1,19 @@
+Echo Crew content report: 15 rooms in 3 wings, 10 ticks a loop.
+
+  First Echo       par 2  loops of 3/6 ticks  alone: impossible (searched)  OK
+  Hold Both        par 3  loops of 2/2/5 ticks  alone: impossible (searched)  OK
+  Relay            par 3  loops of 4/8/10 ticks  alone: impossible (searched)  OK
+  Stays On         par 1  loops of 5 ticks  alone: RRDDD  OK
+  Far Latch        par 2  loops of 7/9 ticks  alone: impossible (searched)  OK
+  Heavy Plate      par 3  loops of 2/2/4 ticks  alone: impossible (searched)  OK
+  Crate            par 1  loops of 6 ticks  alone: RDRDDD  OK
+  Box and Echo     par 2  loops of 4/6 ticks  alone: impossible (searched)  OK
+  Two Crates       par 2  loops of 2/8 ticks  alone: impossible (searched)  OK
+  Crowd            par 3  loops of 7/2/9 ticks  alone: impossible (searched)  OK
+  Two Jobs         par 2  loops of 7/9 ticks  alone: impossible (searched)  OK
+  Crate Relay      par 2  loops of 3/9 ticks  alone: impossible (searched)  OK
+  Latch and Heavy  par 3  loops of 4/2/8 ticks  alone: impossible (searched)  OK
+  Escort           par 2  loops of 5/7 ticks  alone: impossible (searched)  OK
+  Full Crew        par 4  loops of 2/2/2/4 ticks  alone: impossible (searched)  OK
+
+RESULT: every room's scripted solution wins at par, and every room that needs echoes can't be solved alone

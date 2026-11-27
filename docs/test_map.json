@@ -1,0 +1,59 @@
+{
+	"title": "Echo Crew",
+	"sweeps": [
+		{"label": "Every room's scripted solution wins at par, and rooms that need echoes can't be solved alone (content report)", "file": "docs/room_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "every room's scripted solution wins"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Identical inputs produce identical board states.",
+			"how": "Every board is computed from scratch by replaying the echoes and the current loop from tick 0, with a fixed order (echoes oldest first, then the hero). 300 random sets of echoes and moves across all fifteen rooms, played twice on separately built rooms, give identical boards on every tick. The rules never read the clock or a random number.",
+			"tests": ["test_echo.gd::test_t01_identical_inputs_give_identical_boards", "test_echo.gd::test_t05_undo_cannot_desync_playback"],
+			"bot": ["three swipes right: on the switch"]},
+		{"id": "T02", "text": "Commit only creates one ghost.",
+			"how": "Commit needs at least one step in the loop and a free echo slot; it turns the loop into one echo and starts an empty loop, so a second press (even in the same frame) does nothing. Running out of steps makes no echo by itself, and a room never holds more echoes than it allows.",
+			"tests": ["test_echo.gd::test_t02_commit_makes_exactly_one_echo", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["exactly one echo, even after a double tap", "the loop starts again, nothing committed"]},
+		{"id": "T03", "text": "Two ghosts can occupy marked switch.",
+			"how": "Crew members can share a cell. A heavy plate (marked with two dots that fill as people stand on it) needs two: one echo isn't enough, two echoes on the same cell turn it on and open its door. An echo and the hero together count too.",
+			"tests": ["test_echo.gd::test_t03_two_echoes_share_a_heavy_plate"]},
+		{"id": "T04", "text": "Reset clears ghosts but not earned medals.",
+			"how": "Reset (it asks first when there are echoes) clears every echo and the loop. Medals live in the level book, not the loop: a reset, a worse solve or a replay never lowers them, and a better solve raises them.",
+			"tests": ["test_echo.gd::test_t04_reset_clears_echoes_but_not_medals", "test_echo.gd::test_medals_and_unlocks", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["reset asks first when there are echoes", "reset clears the echoes", "and keeps the medal (T04)"]},
+		{"id": "T05", "text": "Undo cannot desync playback.",
+			"how": "Undo takes back a step, or at the start of a loop the last commit. The board shown is always a fresh replay of the echoes and the loop: in 1,800 random steps, undos, commits and retries across every room it never drifts from a replay made from scratch, and undoing retraces every earlier board exactly, back through a commit.",
+			"tests": ["test_echo.gd::test_t05_undo_cannot_desync_playback"],
+			"bot": ["undo takes back a step"]},
+		{"id": "T06", "text": "Solvability verified by scripted solutions.",
+			"how": "Every room carries a scripted solution. It wins by replay, and also played step by step through the real loop (step and commit), in exactly the room's par number of loops and within its echo limit. The content report also searches every one-loop route to prove rooms that need echoes can't be solved alone.",
+			"tests": ["test_echo.gd::test_t06_every_room_is_solved_by_its_script"],
+			"bot": ["solved with both echoes"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["home: every text has enough contrast"]},
+		{"case": "First tutorial", "how": "PLAY goes straight into the first room. A hint shows swiping onto the switch, then Commit, then heading for the exit; it ends with the first gold medal.", "bot": ["the first room is guided", "the hero walks through the door the echo holds open"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'focus out' notification. The echoes and the loop are saved after every step and on focus out. A real call needs a device.", "bot": ["the echo and the loop are on disk"]},
+		{"case": "App background then resume", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine", "test_kit.gd::test_flush_saves_every_change_even_without_commit"], "bot": ["the echo and the loop are on disk"]},
+		{"case": "Rapid double tapping", "how": "Commit twice in one frame makes one echo. Input is ignored while a card is open or the game is paused, and a solve is recorded once.", "tests": ["test_echo.gd::test_t02_commit_makes_exactly_one_echo", "test_echo.gd::test_medals_and_unlocks"], "bot": ["exactly one echo, even after a double tap"], "soak": true},
+		{"case": "Swipe off-screen", "how": "A swipe counts from where it started, so one that leaves the board still steps once. The soak swipes past the edges.", "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings. Layouts are checked from a 360 x 640 phone to a 768 x 1024 tablet.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "how": "The rules are turn-based: a tick happens on a move, never on time. Only the slide between squares uses time.", "tests": ["test_echo.gd::test_t01_identical_inputs_give_identical_boards"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_echo.gd::test_save_repair"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Completion twice in one frame", "how": "Recording the same solve twice changes nothing; a solve only raises a medal.", "tests": ["test_echo.gd::test_medals_and_unlocks"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Random stress", "how": "Extra to the blueprint's list: 400 random actions in every room (steps, undo, commit, retry, reset). The checks: never more echoes than allowed, and the saved loop is always valid.", "tests": ["test_echo.gd::test_random_play_stress"]},
+		{"case": "Switches, doors, crates and bumps", "how": "Plates, latches, door groups needing every switch, doors that can't shut on anyone, crates pushed (not into walls or people), and bumps: a wall isn't recorded, a shut door is.", "tests": ["test_echo.gd::test_plates_latches_doors_and_jams", "test_echo.gd::test_crates_and_bumps"], "bot": ["a swipe into a wall isn't recorded", "standing on the switch opens the door", "ten ticks: out of steps"]},
+		{"case": "Rooms, medals and the museum", "how": "Rooms open in order; gold, silver and bronze by loops; crew colours by gold medals; the museum replays best solutions.", "tests": ["test_echo.gd::test_medals_and_unlocks"], "bot": ["two loops: gold", "three loops: gold", "the next room", "two exhibits replaying"]}
+	],
+	"not_tested": [
+		"Play by real people on a physical phone.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Whether any room can be solved in fewer loops than its par (only one-loop routes were searched exhaustively).",
+		"Incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

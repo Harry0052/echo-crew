@@ -1,0 +1,54 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+=== Echo Crew tests (Godot 4.7.2-stable (official)) ===
+PASS  test_compile.gd::test_every_script_compiles  (49 checks, 524 ms)
+PASS  test_echo.gd::test_t01_identical_inputs_give_identical_boards  (610 checks, 127 ms)
+PASS  test_echo.gd::test_t02_commit_makes_exactly_one_echo  (16 checks, 0 ms)
+PASS  test_echo.gd::test_t03_two_echoes_share_a_heavy_plate  (11 checks, 1 ms)
+PASS  test_echo.gd::test_t04_reset_clears_echoes_but_not_medals  (11 checks, 0 ms)
+PASS  test_echo.gd::test_medals_and_unlocks  (12 checks, 0 ms)
+PASS  test_echo.gd::test_t05_undo_cannot_desync_playback  (19 checks, 260 ms)
+PASS  test_echo.gd::test_t06_every_room_is_solved_by_its_script  (95 checks, 14 ms)
+PASS  test_echo.gd::test_plates_latches_doors_and_jams  (11 checks, 0 ms)
+PASS  test_echo.gd::test_crates_and_bumps  (13 checks, 1 ms)
+PASS  test_echo.gd::test_save_repair  (9 checks, 1 ms)
+PASS  test_echo.gd::test_random_play_stress  (121 checks, 168 ms)
+PASS  test_flow.gd::test_full_screen_flow_and_state_machine  (54 checks, 397 ms)
+PASS  test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute  (10 checks, 1 ms)
+PASS  test_kit.gd::test_reduce_motion_switch_disables_slow_motion  (4 checks, 0 ms)
+PASS  test_kit.gd::test_vibration_switch  (2 checks, 0 ms)
+PASS  test_kit.gd::test_larger_text_scales_fonts  (2 checks, 0 ms)
+PASS  test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings  (13 checks, 2 ms)
+PASS  test_kit.gd::test_flush_saves_every_change_even_without_commit  (7 checks, 4 ms)
+PASS  test_kit.gd::test_game_needs_no_network  (389 checks, 11 ms)
+PASS  test_save_store.gd::test_first_launch_uses_defaults_without_a_file  (4 checks, 0 ms)
+PASS  test_save_store.gd::test_round_trip_preserves_types_and_values  (11 checks, 0 ms)
+PASS  test_save_store.gd::test_write_is_atomic_and_keeps_a_backup  (7 checks, 1 ms)
+PASS  test_save_store.gd::test_corrupt_main_file_recovers_from_backup  (2 checks, 1 ms)
+PASS  test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing  (18 checks, 6 ms)
+PASS  test_save_store.gd::test_invalid_fields_are_repaired_field_by_field  (10 checks, 0 ms)
+PASS  test_save_store.gd::test_partially_valid_save_keeps_the_good_fields  (4 checks, 0 ms)
+WARNING: Exponent too high
+     at: built_in_strtod (core/string/ustring.cpp:2553)
+     GDScript backtrace (most recent call first):
+         [0] _read_dict (res://kit/save_store.gd:129)
+         [1] load_data (res://kit/save_store.gd:40)
+         [2] test_non_finite_numbers_are_rejected (res://tests/test_save_store.gd:130)
+         [3] run (res://kit/testing/runner.gd:52)
+WARNING: Exponent too high
+     at: built_in_strtod (core/string/ustring.cpp:2553)
+     GDScript backtrace (most recent call first):
+         [0] _read_dict (res://kit/save_store.gd:129)
+         [1] load_data (res://kit/save_store.gd:40)
+         [2] test_non_finite_numbers_are_rejected (res://tests/test_save_store.gd:130)
+         [3] run (res://kit/testing/runner.gd:52)
+PASS  test_save_store.gd::test_non_finite_numbers_are_rejected  (2 checks, 1 ms)
+PASS  test_save_store.gd::test_migration_hook_runs_for_older_versions  (5 checks, 1 ms)
+PASS  test_save_store.gd::test_sanitize_hook_applies_domain_rules  (2 checks, 2 ms)
+PASS  test_save_store.gd::test_reset_can_keep_selected_keys  (2 checks, 0 ms)
+PASS  test_save_store.gd::test_repeated_saves_and_loads_are_stable  (13 checks, 86 ms)
+
+RESULT: 32 passed, 0 failed, 1538 checks, 1.62 s
+STATUS: PASS
+
